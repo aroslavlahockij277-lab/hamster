@@ -150,11 +150,22 @@ main>*{margin:0;flex-shrink:0}
 if(u){const n=u.username?'@'+u.username:(u.first_name||'Player');
 const e=document.getElementById('nick');if(e)e.textContent=n;}}catch(e){}})();
 </script>
-</head><body><main>
+<style>
+#cip{position:fixed;inset:0;z-index:5;background:#0b0d12ee;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+#cip[hidden]{display:none}#cip .box{width:100%;max-width:340px;background:#1a1d24;border:3px solid #000;border-radius:18px;padding:18px;color:#fff;text-align:center}
+#cip h3{margin:0 0 6px;font-size:1.3rem}#cip p{color:#a7abb3;margin:4px 0 12px}
+#cip input{width:100%;box-sizing:border-box;padding:12px;font-size:1.3rem;text-align:center;letter-spacing:4px;text-transform:uppercase;border:3px solid #000;border-radius:12px;background:#0f1217;color:#fff}
+#cip button{margin-top:10px;width:100%;padding:12px;font:inherit;font-weight:800;border:3px solid #000;border-radius:14px;background:linear-gradient(#5ff2a0,#1fc36b);color:#06351a}
+#cip .x{background:#22242a;color:#fff}#cip .msg{min-height:1.3em;margin-top:8px;color:#ffd23f;font-weight:800}
+#cipbtn{position:fixed;left:12px;top:12px;z-index:2;padding:8px 10px;font:inherit;font-weight:800;border:3px solid #000;border-radius:12px;background:#22242a;color:#fff}
+</style>
+<style>.mc{display:inline-block;width:1.1em;height:1.1em;border-radius:50%;background:#ffc233;border:2px solid #e89b0c;vertical-align:-.2em;margin-right:4px;box-sizing:border-box}</style>
+</head><body><div id="cip" hidden><div class="box"><h3>Ежедневный шифр</h3><p>Введите код дня, чтобы получить 25 000 монет.</p>
+<input id="cipin" maxlength="12" autocomplete="off"><button id="cipgo">Ввести</button><button class="x" id="cipx">Закрыть</button><div class="msg" id="cipmsg"></div></div></div><main>
 <div class="row"><div class="sq" id="ava"></div><div id="who"><span id="nick">Player</span> (CEO)</div><button class="sq" id="set" aria-label="Settings"></button></div>
 <div id="cfg" hidden><div class="panel"><h2>Settings</h2><div id="langs"></div><button id="cl">Close</button></div></div>
 <hr>
-<div class="row st"><div>Profit per tap<b><svg width="22" height="22" viewBox="0 0 60 60" style="vertical-align:middle;"><circle cx="30" cy="30" r="29" fill="#ffd91a"/><circle cx="30" cy="30" r="22" fill="#f5c400" stroke="#fff06a" stroke-width="3"/><text x="30" y="42" text-anchor="middle" font-size="34" font-weight="800" font-family="system-ui" fill="#fff06a">$</text></svg> <span id="tp">+1</span></b></div><div><span id="hl"></span><b id="ph">+0</b></div><div>Coins to level up<b id="need"></b></div></div>
+<div class="row st"><div>Profit per tap<b><svg width="22" height="22" viewBox="0 0 60 60" style="vertical-align:middle;"><circle cx="30" cy="30" r="29" fill="#ffd91a"/><circle cx="30" cy="30" r="22" fill="#f5c400" stroke="#fff06a" stroke-width="3"/><text x="30" y="42" text-anchor="middle" font-size="34" font-weight="800" font-family="system-ui" fill="#fff06a">$</text></svg> <span id="tp">+1</span></b></div><div><span id="hl"></span><b id="ph">+0</b><svg width="20" height="20" viewBox="0 0 60 60" style="vertical-align:middle;"><circle cx="30" cy="30" r="29" fill="#ffd91a"/><circle cx="30" cy="30" r="22" fill="#f5c400" stroke="#fff06a" stroke-width="3"/><text x="30" y="42" text-anchor="middle" font-size="34" font-weight="800" font-family="system-ui" fill="#fff06a">$</text></svg></div><div>Coins to level up<b id="need"></b></div></div>
 <svg width="64" height="64" viewBox="0 0 60 60" style="vertical-align:middle;align-self:center"><circle cx="30" cy="30" r="29" fill="#ffd91a"/><circle cx="30" cy="30" r="22" fill="#f5c400" stroke="#fff06a" stroke-width="3"/><text x="30" y="42" text-anchor="middle" font-size="34" font-weight="800" font-family="system-ui" fill="#fff06a">$</text></svg><div id="n"></div>
 <div class="row lv"><button id="lg"></button><span id="lv"></span></div>
 <div id="bar"><i id="fill"></i></div>
@@ -304,4 +315,28 @@ b.append(x)});
 }
 const show=v=>{open=v;sheet();$('sh').hidden=false};
 $('cd').onclick=()=>show('c');$('wd').onclick=()=>show('w');$('shx').onclick=()=>{$('sh').hidden=true};
-</script></body></html>
+</script><script>
+(function(){const CODE='HAMSTER',done_key='cipher_'+new Date().toDateString();
+const box=document.getElementById('cip'),inp=document.getElementById('cipin'),msg=document.getElementById('cipmsg');
+document.getElementById('cipx').onclick=()=>{box.hidden=true};
+document.getElementById('cipgo').onclick=()=>{
+ const v=inp.value.trim().toUpperCase();
+ if(localStorage.getItem(done_key)){msg.textContent='Сегодня уже получено';return}
+ if(v===CODE){try{localStorage.setItem(done_key,'1')}catch(e){};
+  if(typeof g!=='undefined'){g.n+=25000;if(typeof draw==='function')draw()}
+  msg.innerHTML='Код взломан! +25 000 '+'<svg width="18" height="18" viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="#ffd91a"/><circle cx="30" cy="30" r="22" fill="#f5c400"/></svg>';
+ }else msg.textContent='Неверный код';
+};
+})();
+</script>
+<script>
+(function(){let c=0,t=0;
+document.addEventListener('click',e=>{
+ const tile=e.target.closest('.st div');
+ if(!tile||!/Profit per tap|Прибыль за тап/i.test(tile.textContent))return;
+ const now=Date.now(); c=(now-t<800)?c+1:1; t=now;
+ if(c>=3){c=0;const b=document.getElementById('cip');if(b)b.hidden=false;
+  const m=document.getElementById('cipmsg');if(m)m.textContent='';const i=document.getElementById('cipin');if(i)i.value='';}
+});})();
+</script>
+</body></html>
