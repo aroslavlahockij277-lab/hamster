@@ -145,8 +145,13 @@ main>*{margin:0;flex-shrink:0}
 #bo{display:none}
 </style><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>try{const t=Telegram.WebApp;t.ready();t.expand();t.disableVerticalSwipes()}catch(e){}</script>
+<script>
+(function(){try{const u=Telegram.WebApp.initDataUnsafe.user;
+if(u){const n=u.username?'@'+u.username:(u.first_name||'Player');
+const e=document.getElementById('nick');if(e)e.textContent=n;}}catch(e){}})();
+</script>
 </head><body><main>
-<div class="row"><div class="sq" id="ava"></div><div id="who">Player (CEO)</div><button class="sq" id="set" aria-label="Settings"></button></div>
+<div class="row"><div class="sq" id="ava"></div><div id="who"><span id="nick">Player</span> (CEO)</div><button class="sq" id="set" aria-label="Settings"></button></div>
 <div id="cfg" hidden><div class="panel"><h2>Settings</h2><div id="langs"></div><button id="cl">Close</button></div></div>
 <hr>
 <div class="row st"><div>Profit per tap<b><svg width="22" height="22" viewBox="0 0 60 60" style="vertical-align:middle;"><circle cx="30" cy="30" r="29" fill="#ffd91a"/><circle cx="30" cy="30" r="22" fill="#f5c400" stroke="#fff06a" stroke-width="3"/><text x="30" y="42" text-anchor="middle" font-size="34" font-weight="800" font-family="system-ui" fill="#fff06a">$</text></svg> <span id="tp">+1</span></b></div><div><span id="hl"></span><b id="ph">+0</b></div><div>Coins to level up<b id="need"></b></div></div>
