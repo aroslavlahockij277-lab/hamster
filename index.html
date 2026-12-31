@@ -215,6 +215,7 @@ $('set').innerHTML=IC('gear');
 function pic(el,i){let m=el.firstElementChild;if(!m||m.tagName!=='IMG'){m=new Image();m.alt='Hamster';m.draggable=false;el.replaceChildren(m)}if(m.dataset.i!=i){m.dataset.i=i;m.src=H[i]}}
 let g={n:0,all:0,e:500};
 try{Object.assign(g,JSON.parse(localStorage.getItem('fox2')))}catch(e){}
+g.all=Math.max(g.all||0,g.n||0); // earned total is never below the balance
 let nick='',soon=false,S;
 try{const d=new URLSearchParams(location.hash.slice(1)).get('tgWebAppData');
 const u=JSON.parse(new URLSearchParams(d).get('user'));
