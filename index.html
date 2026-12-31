@@ -143,6 +143,11 @@ main>*{margin:0;flex-shrink:0}
 .combo div{flex:1;height:76px;display:grid;place-items:center;border:3px solid #3a6cf0;border-radius:14px;background:#17181c;color:#ffd23f;font-size:40px;font-weight:800}
 .combo div.ok{border-color:#22f57a;box-shadow:0 0 14px #22f57a88}.combo .ic{width:52px;height:52px}
 #bo{display:none}
+#nav{position:relative;z-index:4}
+#nav button.act{border-color:#22f57a;box-shadow:0 0 10px #22f57a99,inset 0 0 6px #22f57a55}
+#sh{z-index:3;box-sizing:border-box;background:linear-gradient(#ffffff08 1px,#0000 1px) 0 0/28px 28px,linear-gradient(90deg,#ffffff08 1px,#0000 1px) 0 0/28px 28px,radial-gradient(circle at 50% 0,#14351f,#17181c 40%,#0c0d0f);background-color:#0c0d0f}
+#sh .panel{background:none}
+#sh #shx{display:none}
 </style><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>try{const t=Telegram.WebApp;t.ready();t.expand();t.disableVerticalSwipes()}catch(e){}</script>
 <script>
@@ -192,7 +197,7 @@ const H=['data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%2
 const $=i=>document.getElementById(i);
 // hand-drawn icons
 const ICONS={
-ham:'<circle cx="10" cy="11" r="8" fill="#c97c36"/><circle cx="38" cy="11" r="8" fill="#c97c36"/><circle cx="10" cy="11" r="3.5" fill="#ff9d9d" stroke="none"/><circle cx="38" cy="11" r="3.5" fill="#ff9d9d" stroke="none"/><path d="M24 7C37 7 38 18 40 24C50 33 44 46 31 44Q24 47 17 44C4 46-2 33 8 24C10 18 11 7 24 7z" fill="#e8994a"/><ellipse cx="13" cy="35" rx="9" ry="8" fill="#fff1da" stroke="none"/><ellipse cx="35" cy="35" rx="9" ry="8" fill="#fff1da" stroke="none"/><circle cx="17" cy="22" r="3" fill="#000" stroke="none"/><circle cx="31" cy="22" r="3" fill="#000" stroke="none"/><ellipse cx="24" cy="29" rx="3" ry="2" fill="#e0606e" stroke="none"/><path d="M21 33h6v7h-6zM24 33v7" fill="#fff" stroke-width="1.5"/><path d="M13 31L2 29M13 35L3 38M35 31l11-2M35 35l10 3" fill="none" stroke-width="1.2"/>',
+ham:'<circle cx="10" cy="11" r="8" fill="#9a958f"/><circle cx="38" cy="11" r="8" fill="#9a958f"/><circle cx="10" cy="11" r="3.5" fill="#ff9d9d" stroke="none"/><circle cx="38" cy="11" r="3.5" fill="#ff9d9d" stroke="none"/><path d="M24 7C37 7 38 18 40 24C50 33 44 46 31 44Q24 47 17 44C4 46-2 33 8 24C10 18 11 7 24 7z" fill="#bdb8b2"/><ellipse cx="13" cy="35" rx="9" ry="8" fill="#fff1da" stroke="none"/><ellipse cx="35" cy="35" rx="9" ry="8" fill="#fff1da" stroke="none"/><circle cx="17" cy="22" r="3" fill="#000" stroke="none"/><circle cx="31" cy="22" r="3" fill="#000" stroke="none"/><ellipse cx="24" cy="29" rx="3" ry="2" fill="#e0606e" stroke="none"/><path d="M21 33h6v7h-6zM24 33v7" fill="#fff" stroke-width="1.5"/><path d="M13 31L2 29M13 35L3 38M35 31l11-2M35 35l10 3" fill="none" stroke-width="1.2"/><g fill="none" stroke="#3b2a1a" stroke-width="1.6"><circle cx="17" cy="22" r="6"/><circle cx="31" cy="22" r="6"/><path d="M23 21q1-2 2 0"/></g><path d="M12 15q4-4 10-1M36 15q-4-4-10-1" fill="none" stroke="#fff" stroke-width="3"/><path d="M24 31q-5-2-10 4 6 2 10-2 4 4 10 2-5-6-10-4z" fill="#fff" stroke-width="1"/>',
 city:'<path d="M4 44V22h11v22zM17 44V8l7-5 7 5v36zM33 44V16h11v28z" fill="#6fc3ff"/><path d="M22 14h4M22 22h4M22 30h4M8 29h3M37 24h3M37 33h3" fill="none"/>',
 bag:'<path d="M18 13l-5-8h22l-5 8c22 12 18 31-6 31S-4 25 18 13z" fill="#3fd07f"/><path d="M17 13h14" fill="none"/><circle cx="24" cy="29" r="8" fill="#ffd23f"/>',
 coin:'<circle cx="24" cy="24" r="21" fill="#ffd23f"/><path d="M24 12l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff4b0"/>',
@@ -214,12 +219,13 @@ const L=[['Bronze',0,'#c8743a'],['Silver',5e3,'#8b97a8'],['Gold',25e3,'#d9a21b']
 const need=l=>L[l][1];
 const short=v=>v>=1e9?v/1e9+'B':v>=1e6?v/1e6+'M':v>=1e3?v/1e3+'K':v;
 const I={"en": {"name": "English", "set": "Settings", "player": "Player", "profit": "Profit per tap", "need": "Coins to level up", "exch": "Exchange", "soon": "Soon", "back": "Back", "up": "Level up!", "multi": "Multitap", "energy": "Energy limit", "close": "Close", "level": "Level", "max": "max", "from": "from", "coins": "coins", "leagues": ["Bronze", "Silver", "Gold", "Platinum", "Diamond", "Epic", "Legendary"]}, "uk": {"name": "Українська", "set": "Налаштування", "player": "Гравець", "profit": "Прибуток за тап", "need": "Монет до апу", "exch": "Біржа", "soon": "Скоро", "back": "Назад", "up": "Новий рівень!", "multi": "Мультитап", "energy": "Ліміт енергії", "close": "Закрити", "level": "Рівень", "max": "макс.", "from": "від", "coins": "монет", "leagues": ["Бронза", "Срібло", "Золото", "Платина", "Алмаз", "Епік", "Легенда"]}, "ru": {"name": "Русский", "set": "Настройки", "player": "Игрок", "profit": "Прибыль за тап", "need": "Монет для апа", "exch": "Биржа", "soon": "Скоро", "back": "Назад", "up": "Новый уровень!", "multi": "Мультитап", "energy": "Лимит энергии", "close": "Закрыть", "level": "Уровень", "max": "макс.", "from": "от", "coins": "монет", "leagues": ["Бронза", "Серебро", "Золото", "Платина", "Алмаз", "Эпик", "Легенда"]}, "de": {"name": "Deutsch", "set": "Einstellungen", "player": "Spieler", "profit": "Gewinn pro Tap", "need": "Münzen bis Level-up", "exch": "Börse", "soon": "Bald", "back": "Zurück", "up": "Level-Aufstieg!", "multi": "Multitap", "energy": "Energielimit", "close": "Schließen", "level": "Level", "max": "max.", "from": "ab", "coins": "Münzen", "leagues": ["Bronze", "Silber", "Gold", "Platin", "Diamant", "Episch", "Legende"]}, "es": {"name": "Español", "set": "Ajustes", "player": "Jugador", "profit": "Ganancia por toque", "need": "Monedas para subir", "exch": "Bolsa", "soon": "Pronto", "back": "Atrás", "up": "¡Subes de nivel!", "multi": "Multitoque", "energy": "Límite de energía", "close": "Cerrar", "level": "Nivel", "max": "máx.", "from": "desde", "coins": "monedas", "leagues": ["Bronce", "Plata", "Oro", "Platino", "Diamante", "Épico", "Leyenda"]}, "pl": {"name": "Polski", "set": "Ustawienia", "player": "Gracz", "profit": "Zysk za tap", "need": "Monety do awansu", "exch": "Giełda", "soon": "Wkrótce", "back": "Wstecz", "up": "Nowy poziom!", "multi": "Multitap", "energy": "Limit energii", "close": "Zamknij", "level": "Poziom", "max": "maks.", "from": "od", "coins": "monet", "leagues": ["Brąz", "Srebro", "Złoto", "Platyna", "Diament", "Epicki", "Legenda"]}, "tr": {"name": "Türkçe", "set": "Ayarlar", "player": "Oyuncu", "profit": "Dokunuş başı kazanç", "need": "Seviye için para", "exch": "Borsa", "soon": "Yakında", "back": "Geri", "up": "Seviye atladın!", "multi": "Çoklu dokunuş", "energy": "Enerji sınırı", "close": "Kapat", "level": "Seviye", "max": "maks.", "from": "en az", "coins": "para", "leagues": ["Bronz", "Gümüş", "Altın", "Platin", "Elmas", "Epik", "Efsane"]}};
+const HI=`<img class="ic" alt="" src="${H[1]}">`;
 function apply(){
 S=I[g.lang]||I.en;document.documentElement.lang=I[g.lang]?g.lang:'en';
 const set=(q,v)=>document.querySelector(q).firstChild.textContent=v;
 $('who').textContent=(nick||S.player)+' (CEO)';
 set('.st>div:nth-child(1)',S.profit);set('.st>div:nth-child(2)',S.need);
-$('ex').innerHTML=IC('bank')+'<br>'+(soon?S.soon:S.exch);
+$('ex').innerHTML=HI+'<br>'+(['ru','uk'].includes(g.lang)?'Хамстер':'Hamster');
 set('#back','‹ '+S.back);set('#up h2',S.up);set('#toast span',S.up);
 set('.perks div:nth-child(1)',S.multi);set('.perks div:nth-child(2)',S.energy);
 set('#ok',S.close);set('#cl',S.close);set('#cfg h2',S.set);
@@ -285,7 +291,7 @@ $('prev').onclick=()=>{v--;league()};
 $('next').onclick=()=>{v++;league()};
 $('bo').onclick=()=>{g.e=M;draw()};
 $('ok').onclick=$('x').onclick=()=>{$('up').hidden=true;$('toast').hidden=true};
-$('ex').onclick=()=>{soon=true;apply()};
+$('ex').onclick=()=>{$('sh').hidden=true;$('ls').hidden=true;mark('ex')};
 $('set').onclick=()=>{$('cfg').hidden=false};
 $('cl').onclick=()=>{$('cfg').hidden=true};
 setInterval(()=>{g.e=Math.min(M,g.e+3);draw()},1000);
@@ -299,11 +305,11 @@ if(open==='w'){p(w()[3]);return}
 p(w()[5]);
 const got=g.day===new Date().toDateString()?g.got:[];
 const cb=document.createElement('div');cb.className='combo';
-cb.innerHTML=['ham','city','bag'].map((k,i)=>got.includes(i)?`<div class="ok">${IC(k)}</div>`:'<div>?</div>').join('');
+cb.innerHTML=['ham','city','bag'].map((k,i)=>got.includes(i)?`<div class="ok">${(k==='ham'?HI:IC(k))}</div>`:'<div>?</div>').join('');
 b.append(cb);
 w()[4].forEach((name,i)=>{const n=g.c[i],cost=P[i]*2**n,x=document.createElement('button'),now=n?R[i]*2**(n-1):0,add=R[i]*2**n-now;
 x.className='kc k'+i;
-x.innerHTML=`<div class="top">${IC(['ham','city','bag'][i])}<b>${name}</b></div><small>${w()[0]}</small><span class="val">${IC('coin')} +${short(now)}${n<25?' <u>(+'+short(add)+')</u>':''}</span><em><s style="width:${n*4}%"></s></em><div class="bot"><span>lvl ${n}</span><strong>${n<25?IC('coin')+' '+short(cost):S.max}</strong></div>`;
+x.innerHTML=`<div class="top">${(i?IC(['ham','city','bag'][i]):HI)}<b>${name}</b></div><small>${w()[0]}</small><span class="val">${IC('coin')} +${short(now)}${n<25?' <u>(+'+short(add)+')</u>':''}</span><em><s style="width:${n*4}%"></s></em><div class="bot"><span>lvl ${n}</span><strong>${n<25?IC('coin')+' '+short(cost):S.max}</strong></div>`;
 x.disabled=n>=25||g.n<cost;
 x.style.order=P[i];
 x.onclick=()=>{if(g.c[i]>=25||g.n<cost)return;earn();g.n-=cost;g.c[i]++;
@@ -313,8 +319,12 @@ if(g.got.length===3&&!g.paid){g.paid=true;g.n+=1e4;g.all+=1e4}
 draw();sheet()};
 b.append(x)});
 }
-const show=v=>{open=v;sheet();$('sh').hidden=false};
-$('cd').onclick=()=>show('c');$('wd').onclick=()=>show('w');$('shx').onclick=()=>{$('sh').hidden=true};
+const mark=id=>{for(const x of $('nav').children){x.classList.toggle('act',x.id===id);x.setAttribute('aria-current',x.id===id)}};
+const fit=()=>{$('sh').style.paddingBottom=(innerHeight-$('nav').getBoundingClientRect().top+6)+'px'};
+addEventListener('resize',fit);
+const show=v=>{open=v;sheet();$('sh').hidden=false;fit();mark(v==='w'?'wd':'cd')};
+mark('ex');
+$('cd').onclick=()=>show('c');$('wd').onclick=()=>show('w');
 </script><script>
 (function(){const CODE='HAMSTER',done_key='cipher_'+new Date().toDateString();
 const box=document.getElementById('cip'),inp=document.getElementById('cipin'),msg=document.getElementById('cipmsg');
