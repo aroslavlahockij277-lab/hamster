@@ -44,7 +44,7 @@ main>*{margin:0;flex-shrink:0}
 .cr{font-size:64px}
 #ok{width:100%;padding:12px;border:2px solid #000;background:#22f57a;color:#06351a;font:inherit;font-weight:800}
 @keyframes pop{from{transform:scale(.5);opacity:0}}
-#fill{background:linear-gradient(90deg,#1fa862,#5ff2a0,#ffd23f,#ff6b6b,#d16bff,#4cc3ff)!important}
+#fill{background:#2fd07a!important}
 #tap{border:16px solid #4b4ff0!important;background:#1f2a9e!important;box-shadow:0 0 30px #4b4ff088,inset 0 0 0 3px #6f8cff,inset 0 0 40px #0a1050!important}
 #up{place-items:end center;background:#050807cc}
 .box{position:relative;box-sizing:border-box;width:100%;max-width:420px;padding:22px 16px 18px;border:3px solid #000;border-bottom:0;border-radius:28px 28px 0 0;background:linear-gradient(#1b3a27,#1c1e23 45%);box-shadow:0 -4px 0 #2fbf71,0 -12px 36px #22f57a66;animation:rise .4s cubic-bezier(.2,.9,.3,1.2)}
@@ -74,6 +74,11 @@ main>*{margin:0;flex-shrink:0}
 #lg{border:0;background:none;color:#fff;font:inherit;padding:6px 0;cursor:pointer}
 #ls{position:fixed;inset:0;z-index:4;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 16px;display:flex;flex-direction:column;align-items:center;gap:14px}
 #ls[hidden]{display:none}
+#ls{overflow-y:auto}
+#ls>*{flex-shrink:0}
+#top{width:100%;max-width:388px}
+#top div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;margin-bottom:8px;border:3px solid #000;border-radius:14px;background:#22242a;font-weight:800}
+#top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ls button{border:3px solid #000;border-radius:14px;background:#22242a;color:#fff;font:inherit;font-weight:800;cursor:pointer}
 #back{align-self:flex-start;padding:8px 14px}
 .car{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:388px;margin-top:3vh}
@@ -82,7 +87,7 @@ main>*{margin:0;flex-shrink:0}
 #ls h2{font-size:2.4rem;margin:8px 0 0}
 #ls p{margin:0;font-weight:700;color:#ffffffbb}
 #lbar{width:100%;max-width:388px;height:14px;border:3px solid #000;border-radius:9px;background:#26282e;overflow:hidden}
-#lbar i{display:block;height:100%;background:linear-gradient(90deg,#5ff2a0,#ffd23f,#d16bff,#4cc3ff)}
+#lbar i{display:block;height:100%;background:#2fd07a}
 .me{display:flex;justify-content:space-between;gap:10px;box-sizing:border-box;width:100%;max-width:388px;padding:16px;background:#22242a;border:3px solid #000;border-radius:16px;font-weight:700}
 .me b{color:#ffd23f}
 #cfg{position:fixed;inset:0;z-index:7;background:#000c;display:grid;place-items:center}
@@ -183,7 +188,7 @@ const e=document.getElementById('nick');if(e)e.textContent=n;}}catch(e){}})();
 <div id="ls" hidden><button id="back">‹ Back</button>
 <div class="car"><button id="prev" aria-label="Previous league">‹</button><div id="lm" class="medal ham">★</div><button id="next" aria-label="Next league">›</button></div>
 <h2 id="ln"></h2><p id="lf"></p><div id="lbar"><i></i></div>
-<div class="me"><span id="mn"></span><b id="mc"></b></div></div>
+<div class="me"><span id="mn"></span><b id="mc"></b></div><div id="top"></div></div>
 <div id="up" hidden><div class="box"><button id="x" aria-label="Close">×</button><div class="medal ham">★</div><h2>Level up!</h2><p id="lvn"></p><div class="perks"><div>Multitap<b>+1</b></div><div>Energy limit<b>+500</b></div></div><button id="ok">Close</button></div></div>
 <script>
 // Hamster pictures, one per league: Bronze ... Legendary
@@ -220,6 +225,16 @@ const need=l=>L[l][1];
 const short=v=>v>=1e9?v/1e9+'B':v>=1e6?v/1e6+'M':v>=1e3?v/1e3+'K':v;
 const I={"en": {"name": "English", "set": "Settings", "player": "Player", "profit": "Profit per tap", "need": "Coins to level up", "exch": "Exchange", "soon": "Soon", "back": "Back", "up": "Level up!", "multi": "Multitap", "energy": "Energy limit", "close": "Close", "level": "Level", "max": "max", "from": "from", "coins": "coins", "leagues": ["Bronze", "Silver", "Gold", "Platinum", "Diamond", "Epic", "Legendary"]}, "uk": {"name": "Українська", "set": "Налаштування", "player": "Гравець", "profit": "Прибуток за тап", "need": "Монет до апу", "exch": "Біржа", "soon": "Скоро", "back": "Назад", "up": "Новий рівень!", "multi": "Мультитап", "energy": "Ліміт енергії", "close": "Закрити", "level": "Рівень", "max": "макс.", "from": "від", "coins": "монет", "leagues": ["Бронза", "Срібло", "Золото", "Платина", "Алмаз", "Епік", "Легенда"]}, "ru": {"name": "Русский", "set": "Настройки", "player": "Игрок", "profit": "Прибыль за тап", "need": "Монет для апа", "exch": "Биржа", "soon": "Скоро", "back": "Назад", "up": "Новый уровень!", "multi": "Мультитап", "energy": "Лимит энергии", "close": "Закрыть", "level": "Уровень", "max": "макс.", "from": "от", "coins": "монет", "leagues": ["Бронза", "Серебро", "Золото", "Платина", "Алмаз", "Эпик", "Легенда"]}, "de": {"name": "Deutsch", "set": "Einstellungen", "player": "Spieler", "profit": "Gewinn pro Tap", "need": "Münzen bis Level-up", "exch": "Börse", "soon": "Bald", "back": "Zurück", "up": "Level-Aufstieg!", "multi": "Multitap", "energy": "Energielimit", "close": "Schließen", "level": "Level", "max": "max.", "from": "ab", "coins": "Münzen", "leagues": ["Bronze", "Silber", "Gold", "Platin", "Diamant", "Episch", "Legende"]}, "es": {"name": "Español", "set": "Ajustes", "player": "Jugador", "profit": "Ganancia por toque", "need": "Monedas para subir", "exch": "Bolsa", "soon": "Pronto", "back": "Atrás", "up": "¡Subes de nivel!", "multi": "Multitoque", "energy": "Límite de energía", "close": "Cerrar", "level": "Nivel", "max": "máx.", "from": "desde", "coins": "monedas", "leagues": ["Bronce", "Plata", "Oro", "Platino", "Diamante", "Épico", "Leyenda"]}, "pl": {"name": "Polski", "set": "Ustawienia", "player": "Gracz", "profit": "Zysk za tap", "need": "Monety do awansu", "exch": "Giełda", "soon": "Wkrótce", "back": "Wstecz", "up": "Nowy poziom!", "multi": "Multitap", "energy": "Limit energii", "close": "Zamknij", "level": "Poziom", "max": "maks.", "from": "od", "coins": "monet", "leagues": ["Brąz", "Srebro", "Złoto", "Platyna", "Diament", "Epicki", "Legenda"]}, "tr": {"name": "Türkçe", "set": "Ayarlar", "player": "Oyuncu", "profit": "Dokunuş başı kazanç", "need": "Seviye için para", "exch": "Borsa", "soon": "Yakında", "back": "Geri", "up": "Seviye atladın!", "multi": "Çoklu dokunuş", "energy": "Enerji sınırı", "close": "Kapat", "level": "Seviye", "max": "maks.", "from": "en az", "coins": "para", "leagues": ["Bronz", "Gümüş", "Altın", "Platin", "Elmas", "Epik", "Efsane"]}};
 const HI=`<img class="ic" alt="" src="${H[1]}">`;
+const CW={
+en:['Daily cipher','Enter the code of the day to get 25,000 coins.','Enter','Close','Already claimed today','Code cracked! +25,000 ','Wrong code'],
+uk:['Щоденний шифр','Введіть код дня, щоб отримати 25 000 монет.','Ввести','Закрити','Сьогодні вже отримано','Код зламано! +25 000 ','Неправильний код'],
+ru:['Ежедневный шифр','Введите код дня, чтобы получить 25 000 монет.','Ввести','Закрыть','Сегодня уже получено','Код взломан! +25 000 ','Неверный код'],
+de:['Tägliche Chiffre','Gib den Code des Tages ein und erhalte 25.000 Münzen.','Eingeben','Schließen','Heute schon abgeholt','Code geknackt! +25.000 ','Falscher Code'],
+es:['Cifrado diario','Introduce el código del día para recibir 25 000 monedas.','Enviar','Cerrar','Ya lo recibiste hoy','¡Código descifrado! +25 000 ','Código incorrecto'],
+pl:['Szyfr dnia','Wpisz kod dnia, aby otrzymać 25 000 monet.','Zatwierdź','Zamknij','Dziś już odebrano','Kod złamany! +25 000 ','Błędny kod'],
+tr:['Günlük şifre','25.000 jeton kazanmak için günün kodunu gir.','Gir','Kapat','Bugün zaten alındı','Şifre çözüldü! +25.000 ','Yanlış kod']};
+const cw=()=>CW[g.lang]||CW.en;
+function cipText(){const c=cw();[['#cip h3',0],['#cip p',1],['#cipgo',2],['#cipx',3]].forEach(([q,i])=>document.querySelector(q).textContent=c[i])}
 function apply(){
 S=I[g.lang]||I.en;document.documentElement.lang=I[g.lang]?g.lang:'en';
 const set=(q,v)=>document.querySelector(q).firstChild.textContent=v;
@@ -230,6 +245,7 @@ set('#back','‹ '+S.back);set('#up h2',S.up);set('#toast span',S.up);
 set('.perks div:nth-child(1)',S.multi);set('.perks div:nth-child(2)',S.energy);
 set('#ok',S.close);set('#cl',S.close);set('#cfg h2',S.set);
 $('set').setAttribute('aria-label',S.set);
+cipText();
 for(const b of $('langs').children)b.classList.toggle('on',b.lang===document.documentElement.lang);
 }
 for(const k in I){const b=document.createElement('button');b.lang=k;b.textContent=I[k].name;
@@ -242,6 +258,8 @@ uk:['Прибуток за годину','Картки','Вивід','Скоро
 es:['Por hora','Cartas','Retirar','Pronto. El canje por regalos aún no funciona.',['Hamster Tap','América','Dinero'],'Combo diario: mejora las 3 cartas hoy, +10 000'],
 pl:['Na godzinę','Karty','Wypłata','Wkrótce. Wymiana na prezenty jeszcze nie działa.',['Hamster Tap','Ameryka','Pieniądze'],'Combo dnia: ulepsz dziś 3 karty, +10 000'],
 tr:['Saatlik','Kartlar','Çekim','Yakında. Hediye takası henüz çalışmıyor.',['Hamster Tap','Amerika','Para'],'Günlük kombo: bugün 3 kartı yükselt, +10.000']};
+W.de=['Pro Stunde','Karten','Auszahlen','Bald. Münzen gegen Geschenke tauschen geht noch nicht.',['Hamster Tap','Amerika','Geld'],'Tageskombo: Verbessere heute alle 3 Karten, +10.000'];
+const COIN='<svg width="18" height="18" class="ic" viewBox="0 0 60 60" style="vertical-align:middle"><circle cx="30" cy="30" r="29" fill="#ffd91a"/><circle cx="30" cy="30" r="22" fill="#f5c400" stroke="#fff06a" stroke-width="3"/><text x="30" y="42" text-anchor="middle" font-size="34" font-weight="800" font-family="system-ui" fill="#fff06a">$</text></svg>';
 const w=()=>W[g.lang]||W.en;
 const rate=()=>(g.c||[0,0,0]).reduce((a,n,i)=>a+(n?R[i]*2**(n-1):0),0);
 function earn(){const now=Date.now(),dt=Math.min(10800,Math.max(0,(now-(g.ts||now))/1000));g.ts=now;const x=dt*rate()/3600;g.n+=x;g.all+=x}
@@ -251,12 +269,11 @@ $('hl').textContent=w()[0];$('ph').textContent='+'+short(rate());
 $('cd').innerHTML=IC('cards')+'<br>'+w()[1];$('wd').innerHTML=IC('gift')+'<br>'+w()[2];
 let l=1;
 while(l<L.length&&g.all>=need(l))l++;
-const prev=need(l-1),left=g.all-prev;
 T=l;M=500*l;g.e=Math.min(g.e,M);$('tp').textContent='+'+T;
 if(g.l&&l>g.l){$('lvn').textContent=S.level+' '+l;$('up').hidden=false;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2500)}
 g.l=l;
 pic($('ava'),l-1);pic($('tap'),l-1);pic(document.querySelector('#up .medal'),l-1);
-$('fill').style.width=(l<L.length?Math.max(3,left/(need(l)-prev)*100):100)+'%';
+$('fill').style.width=(l<L.length?Math.min(100,g.n/need(l)*100):100)+'%';
 $('n').textContent=Math.floor(g.n).toLocaleString('en');
 $('need').textContent=l<L.length?short(need(l)):S.max;
 $('lg').textContent=S.leagues[l-1]+' ›';
@@ -274,21 +291,36 @@ $('tap').onpointerdown=e=>{e.preventDefault();hit(e)};
 $('tap').onclick=e=>{if(!e.detail)hit(e)};
 $('tap').oncontextmenu=e=>e.preventDefault();
 let v=0;
+// Shared player list: paste your Firebase Realtime Database URL between the quotes
+const DB='https://hamster-tap-f34eb-default-rtdb.europe-west1.firebasedatabase.app';
+let pid='',sent='';
+try{pid=localStorage.getItem('pid')||Math.random().toString(36).slice(2,12);localStorage.setItem('pid',pid)}catch(e){}
+function send(){if(!DB||!pid)return Promise.resolve();
+const body=JSON.stringify({name:(nick||S.player).slice(0,32),all:Math.floor(g.all)});
+if(body===sent)return Promise.resolve();
+return fetch(`${DB}/players/${pid}.json`,{method:'PUT',body}).then(r=>{if(r.ok)sent=body}).catch(()=>{})}
+function showTop(){const box=$('top'),lv=v;box.replaceChildren();if(!DB)return;
+const q=`orderBy="all"&startAt=${L[lv][1]}${L[lv+1]?'&endAt='+(L[lv+1][1]-1):''}&limitToLast=50`;
+send().then(()=>fetch(`${DB}/players.json?${q}`)).then(r=>r.ok?r.json():null).then(d=>{if(!d||lv!==v)return;
+box.replaceChildren(...Object.values(d).sort((a,b)=>b.all-a.all).map((p,i)=>{
+const row=document.createElement('div'),n=document.createElement('span'),c=document.createElement('b');
+n.textContent=`${i+1}. ${p.name}`;c.textContent=Math.floor(p.all).toLocaleString('en');row.append(n,c);return row}))}).catch(()=>{})}
+setInterval(send,15000);
 function league(){
 const [,from,color]=L[v],cur=v===g.l-1,nx=L[v+1];
 $('ls').style.background=`linear-gradient(${color},#17181c 60%,#0c0d0f)`;
 $('ln').textContent=S.leagues[v];pic($('lm'),v);
-$('lf').textContent=cur&&nx?`${Math.floor(g.all).toLocaleString('en')} / ${short(nx[1])}`:`${S.from} ${short(from)}`;
+$('lf').textContent=cur&&nx?`${Math.floor(g.n).toLocaleString('en')} / ${short(nx[1])}`:`${S.from} ${short(from)}`;
 $('lbar').style.visibility=cur?'visible':'hidden';
-$('lbar').firstChild.style.width=(nx?Math.min(100,(g.all-from)/(nx[1]-from)*100):100)+'%';
+$('lbar').firstChild.style.width=(nx?Math.min(100,g.n/nx[1]*100):100)+'%';
 $('prev').disabled=v===0;$('next').disabled=!nx;
 $('mn').textContent=$('who').textContent;
-$('mc').textContent=Math.floor(g.all).toLocaleString('en')+' '+S.coins;
+$('mc').textContent=Math.floor(g.n).toLocaleString('en')+' '+S.coins;
 }
-$('lg').onclick=()=>{v=g.l-1;league();$('ls').hidden=false};
+$('lg').onclick=()=>{v=g.l-1;league();showTop();$('ls').hidden=false};
 $('back').onclick=()=>{$('ls').hidden=true};
-$('prev').onclick=()=>{v--;league()};
-$('next').onclick=()=>{v++;league()};
+$('prev').onclick=()=>{v--;league();showTop()};
+$('next').onclick=()=>{v++;league();showTop()};
 $('bo').onclick=()=>{g.e=M;draw()};
 $('ok').onclick=$('x').onclick=()=>{$('up').hidden=true;$('toast').hidden=true};
 $('ex').onclick=()=>{$('sh').hidden=true;$('ls').hidden=true;mark('ex')};
@@ -302,14 +334,14 @@ const b=$('shb');b.replaceChildren();$('shx').textContent=S.close;
 const h=document.createElement('h2');h.textContent=w()[open==='w'?2:1];b.append(h);
 const p=t=>{const e=document.createElement('p');e.textContent=t;b.append(e)};
 if(open==='w'){p(w()[3]);return}
-p(w()[5]);
+p(w()[5]);b.lastChild.insertAdjacentHTML('beforeend',' '+COIN);
 const got=g.day===new Date().toDateString()?g.got:[];
 const cb=document.createElement('div');cb.className='combo';
 cb.innerHTML=['ham','city','bag'].map((k,i)=>got.includes(i)?`<div class="ok">${(k==='ham'?HI:IC(k))}</div>`:'<div>?</div>').join('');
 b.append(cb);
 w()[4].forEach((name,i)=>{const n=g.c[i],cost=P[i]*2**n,x=document.createElement('button'),now=n?R[i]*2**(n-1):0,add=R[i]*2**n-now;
 x.className='kc k'+i;
-x.innerHTML=`<div class="top">${(i?IC(['ham','city','bag'][i]):HI)}<b>${name}</b></div><small>${w()[0]}</small><span class="val">${IC('coin')} +${short(now)}${n<25?' <u>(+'+short(add)+')</u>':''}</span><em><s style="width:${n*4}%"></s></em><div class="bot"><span>lvl ${n}</span><strong>${n<25?IC('coin')+' '+short(cost):S.max}</strong></div>`;
+x.innerHTML=`<div class="top">${(i?IC(['ham','city','bag'][i]):HI)}<b>${name}</b></div><small>${w()[0]}</small><span class="val">${COIN} +${short(now)}${n<25?' <u>(+'+short(add)+')</u>':''}</span><em><s style="width:${n*4}%"></s></em><div class="bot"><span>lvl ${n}</span><strong>${n<25?COIN+' '+short(cost):S.max}</strong></div>`;
 x.disabled=n>=25||g.n<cost;
 x.style.order=P[i];
 x.onclick=()=>{if(g.c[i]>=25||g.n<cost)return;earn();g.n-=cost;g.c[i]++;
@@ -331,19 +363,19 @@ const box=document.getElementById('cip'),inp=document.getElementById('cipin'),ms
 document.getElementById('cipx').onclick=()=>{box.hidden=true};
 document.getElementById('cipgo').onclick=()=>{
  const v=inp.value.trim().toUpperCase();
- if(localStorage.getItem(done_key)){msg.textContent='Сегодня уже получено';return}
+ if(localStorage.getItem(done_key)){msg.textContent=cw()[4];return}
  if(v===CODE){try{localStorage.setItem(done_key,'1')}catch(e){};
-  if(typeof g!=='undefined'){g.n+=25000;if(typeof draw==='function')draw()}
-  msg.innerHTML='Код взломан! +25 000 '+'<svg width="18" height="18" viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="#ffd91a"/><circle cx="30" cy="30" r="22" fill="#f5c400"/></svg>';
- }else msg.textContent='Неверный код';
+  if(typeof g!=='undefined'){g.n+=25000;g.all+=25000;if(typeof draw==='function')draw()}
+  msg.innerHTML=cw()[5]+COIN;
+ }else msg.textContent=cw()[6];
 };
 })();
 </script>
 <script>
 (function(){let c=0,t=0;
 document.addEventListener('click',e=>{
- const tile=e.target.closest('.st div');
- if(!tile||!/Profit per tap|Прибыль за тап/i.test(tile.textContent))return;
+ const tile=e.target.closest('.st>div:nth-child(1)');
+ if(!tile)return;
  const now=Date.now(); c=(now-t<800)?c+1:1; t=now;
  if(c>=3){c=0;const b=document.getElementById('cip');if(b)b.hidden=false;
   const m=document.getElementById('cipmsg');if(m)m.textContent='';const i=document.getElementById('cipin');if(i)i.value='';}
