@@ -218,6 +218,7 @@ function pic(el,i){let m=el.firstElementChild;if(!m||m.tagName!=='IMG'){m=new Im
 let g={n:0,all:0,e:500};
 try{Object.assign(g,JSON.parse(localStorage.getItem('fox2')))}catch(e){}
 g.all=Math.max(g.all||0,g.n||0); // earned total is never below the balance
+g.et=g.et||g.ts||Date.now(); // last energy refill
 let nick='',soon=false,S;
 try{const d=new URLSearchParams(location.hash.slice(1)).get('tgWebAppData');
 const u=JSON.parse(new URLSearchParams(d).get('user'));
@@ -273,14 +274,18 @@ const GIFTS=[ // picture, price in coins, how many are left
 [svg(grad('gt','#fff6c2','#ffbf24','#8a5a00'),'<path d="M13 11H6q0 11 11 13M35 11h7q0 11-11 13" fill="none" stroke="url(#gt)" stroke-width="3.5"/><path d="M12 5h24v12q-1 11-12 12q-11-1-12-12z" fill="url(#gt)"/><path d="M21 28h6l1 8h6v8H14v-8h6z" fill="url(#gt)"/><path d="M17 8v10q1 5 4 7" fill="none" stroke="#fff9" stroke-width="3" stroke-linecap="round"/>'),1000000,5]];
 const w=()=>W[g.lang]||W.en;
 const rate=()=>(g.c||[0,0,0]).reduce((a,n,i)=>a+(n?R[i]*2**(n-1):0),0);
-function earn(){const now=Date.now(),dt=Math.min(10800,Math.max(0,(now-(g.ts||now))/1000));g.ts=now;const x=dt*rate()/3600;g.n+=x;g.all+=x}
+function earn(){const now=Date.now(),dt=Math.min(86400,Math.max(0,(now-(g.ts||now))/1000));g.ts=now;const x=dt*rate()/3600;g.n+=x;g.all+=x}
+// +3 energy per second, including the time the game was closed
+function refill(){const now=Date.now(),sec=Math.floor((now-g.et)/1000);
+if(sec>0){g.e+=sec*3;g.et+=sec*1000}else if(sec<0)g.et=now;
+g.e=Math.min(g.e,M)}
 function draw(){
 earn();g.c=R.map((_,i)=>(g.c||[])[i]||0);
 $('hl').textContent=w()[0];$('ph').textContent='+'+short(rate());
 $('cd').innerHTML=IC('cards')+'<br>'+w()[1];$('wd').innerHTML=IC('gift')+'<br>'+w()[2];
 let l=1;
 while(l<L.length&&g.all>=need(l))l++;
-T=l;M=500*l;g.e=Math.min(g.e,M);$('tp').textContent='+'+T;
+T=l;M=500*l;refill();$('tp').textContent='+'+T;
 if(g.l&&l>g.l){$('lvn').textContent=S.level+' '+l;$('up').hidden=false;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2500)}
 g.l=l;
 pic($('ava'),l-1);pic($('tap'),l-1);pic(document.querySelector('#up .medal'),l-1);
@@ -337,7 +342,7 @@ $('ok').onclick=$('x').onclick=()=>{$('up').hidden=true;$('toast').hidden=true};
 $('ex').onclick=()=>{$('sh').hidden=true;$('ls').hidden=true;mark('ex')};
 $('set').onclick=()=>{$('cfg').hidden=false};
 $('cl').onclick=()=>{$('cfg').hidden=true};
-setInterval(()=>{g.e=Math.min(M,g.e+3);draw()},1000);
+setInterval(draw,1000);
 draw();
 let open='';
 const TABS=[[3,11,4,12],[1,5,6],[7,8,9,10]];let tab=0;
