@@ -284,7 +284,7 @@ earn();g.c=R.map((_,i)=>(g.c||[])[i]||0);
 $('hl').textContent=w()[0];$('ph').textContent='+'+short(rate());
 $('cd').innerHTML=IC('cards')+'<br>'+w()[1];$('wd').innerHTML=IC('gift')+'<br>'+w()[2];
 let l=1;
-while(l<L.length&&g.n>=need(l))l++;
+while(l<L.length&&g.all>=need(l))l++;
 T=l;M=500*l;refill();$('tp').textContent='+'+T;
 if(g.l&&l>g.l){$('lvn').textContent=S.level+' '+l;$('up').hidden=false;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2500)}
 g.l=l;
@@ -312,7 +312,7 @@ const DB='https://hamster-tap-f34eb-default-rtdb.europe-west1.firebasedatabase.a
 let pid='',sent='';
 try{pid=localStorage.getItem('pid')||Math.random().toString(36).slice(2,12);localStorage.setItem('pid',pid)}catch(e){}
 function send(){if(!DB||!pid)return Promise.resolve();
-const body=JSON.stringify({name:(nick||S.player).slice(0,32),all:Math.floor(g.n)});
+const body=JSON.stringify({name:(nick||S.player).slice(0,32),all:Math.floor(g.all)});
 if(body===sent)return Promise.resolve();
 return fetch(`${DB}/players/${pid}.json`,{method:'PUT',body}).then(r=>{if(r.ok)sent=body}).catch(()=>{})}
 function showTop(){const box=$('top'),lv=v;box.replaceChildren();if(!DB)return;
@@ -320,7 +320,7 @@ const q=`orderBy="all"&startAt=${L[lv][1]}${L[lv+1]?'&endAt='+(L[lv+1][1]-1):''}
 send().then(()=>fetch(`${DB}/players.json?${q}`)).then(r=>r.ok?r.json():null).then(d=>{if(!d||lv!==v)return;
 box.replaceChildren(...Object.values(d).sort((a,b)=>b.all-a.all).map((p,i)=>{
 const row=document.createElement('div'),n=document.createElement('span'),c=document.createElement('b');
-n.textContent=`${i+1}. ${p.name}`;c.textContent=Math.floor(p.all).toLocaleString('en')+' '+S.coins;row.append(n,c);return row}))}).catch(()=>{})}
+n.textContent=`${i+1}. ${p.name}`;c.textContent=Math.floor(p.all).toLocaleString('en');row.append(n,c);return row}))}).catch(()=>{})}
 setInterval(send,15000);
 function league(){
 const [,from,color]=L[v],cur=v===g.l-1,nx=L[v+1];
